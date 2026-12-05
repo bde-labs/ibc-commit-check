@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+status=0
+output=$(python3 -B -m ibc_commit_check samples/valid.json) || status=$?
+[ "$status" -eq 0 ]
+[ -z "$output" ]
+python3 -B -m ibc_commit_check --json samples/valid.json >/dev/null
+status=0
+python3 -B -m ibc_commit_check samples/bad.json >/dev/null || status=$?
+[ "$status" -eq 1 ]
+status=0
+python3 -B -m ibc_commit_check tests/fixtures/bad-json.json >/dev/null 2>&1 || status=$?
+[ "$status" -eq 2 ]
+[ -z "$(find . -name __pycache__ -print -quit)" ]

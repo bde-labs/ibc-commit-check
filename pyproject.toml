@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibc-commit-check"
+version = "0.1.0"
+description = "Check made-up IBC commitment packets for timeout, sequence, and acknowledgement rules."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["ibc", "commitment", "packet", "timeout", "json", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+ibc-commit-check = "ibc_commit_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/ibc-commit-check"
+Repository = "https://github.com/bde-labs/ibc-commit-check"
+Issues = "https://github.com/bde-labs/ibc-commit-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["ibc_commit_check*"]
