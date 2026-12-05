@@ -1,0 +1,123 @@
+{
+  "packets": [
+    {
+      "id": "v1-valid",
+      "version": "v1",
+      "sequence": 1,
+      "timeout_height": {
+        "revision_number": 1,
+        "revision_height": 100
+      },
+      "timeout_timestamp_ns": 1700000000000000000,
+      "data_hex": "736f6d652064617461",
+      "source_port": "transfer",
+      "source_channel": "channel-0",
+      "destination_port": "transfer",
+      "destination_channel": "channel-1",
+      "events": [
+        {
+          "type": "send",
+          "stated": "accepted",
+          "latest_height": {
+            "revision_number": 1,
+            "revision_height": 99
+          },
+          "latest_timestamp_ns": 4999
+        },
+        {
+          "type": "recv",
+          "stated": "accepted",
+          "block_height": {
+            "revision_number": 1,
+            "revision_height": 99
+          },
+          "block_time_ns": 4999
+        },
+        {
+          "type": "timeout",
+          "stated": "accepted",
+          "proof_height": {
+            "revision_number": 1,
+            "revision_height": 100
+          },
+          "proof_timestamp_ns": 0
+        }
+      ],
+      "stated_commitment": "3ea57b8099a2a7d1680effc34f3caf26b424f5803e07919134bd00440c05c5fa"
+    },
+    {
+      "id": "v2-valid",
+      "version": "v2",
+      "sequence": 1,
+      "source_client": "07-tendermint-0",
+      "destination_client": "07-tendermint-1",
+      "timeout_timestamp_s": 100,
+      "payloads": [
+        {
+          "source_port": "transfer",
+          "destination_port": "transfer",
+          "version": "ics20-1",
+          "encoding": "application/json",
+          "value_hex": "7b2264656e6f6d223a227561746f6d222c22616d6f756e74223a2231303030303030222c2273656e646572223a2273656e646572222c227265636569766572223a227265636569766572222c226d656d6f223a226d656d6f227d"
+        }
+      ],
+      "ack": {
+        "app_acknowledgements_hex": [
+          "736f6d65206279746573"
+        ],
+        "stated_commitment": "f03b4667413e56aaf086663267913e525c442b56fa1af4fa3f3dab9f37044c5b"
+      },
+      "stated_commitment": "a096722aa6534040a0efbdae05765132a7b223ad306d6512f3734821bd046505"
+    },
+    {
+      "id": "v2-two",
+      "version": "v2",
+      "sequence": 1,
+      "source_client": "client-a",
+      "destination_client": "client-b",
+      "timeout_timestamp_s": 1000,
+      "payloads": [
+        {
+          "source_port": "transfer",
+          "destination_port": "transfer",
+          "version": "1",
+          "encoding": "json",
+          "value_hex": "68656c6c6f"
+        },
+        {
+          "source_port": "transfer",
+          "destination_port": "transfer",
+          "version": "1",
+          "encoding": "json",
+          "value_hex": "776f726c64"
+        }
+      ],
+      "ack": {
+        "app_acknowledgements_hex": [
+          "736f6d65206279746573",
+          "01"
+        ],
+        "stated_commitment": "36baa8502766dad03f93d5492905f0b9c6e4d5861ef3f0088f5f00e7232c12d9"
+      },
+      "events": [
+        {
+          "type": "send",
+          "stated": "accepted",
+          "block_time_s": 999,
+          "client_latest_timestamp_ns": 0
+        },
+        {
+          "type": "recv",
+          "stated": "accepted",
+          "block_time_s": 999
+        },
+        {
+          "type": "timeout",
+          "stated": "accepted",
+          "proof_timestamp_ns": 1000000000000
+        }
+      ],
+      "stated_commitment": "4f756be1d203c7d8ff1f97cbd31ddb69e926553c9a8809c9a13233d593742e72"
+    }
+  ]
+}
